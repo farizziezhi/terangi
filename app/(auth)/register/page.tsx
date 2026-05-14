@@ -34,7 +34,7 @@ export default function RegisterPage() {
         data: {
           full_name: fullName,
           phone,
-          role: 'user', // Always register as user — konselor is admin-assigned
+          role: 'user',
         },
       },
     });
@@ -53,29 +53,43 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-primary flex items-center justify-center px-4 py-12">
-      {/* Background effect */}
-      <div className="absolute inset-0 bg-gradient-to-b from-accent-cyan/5 via-transparent to-transparent" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent-cyan/5 rounded-full blur-3xl" />
+    <div className="min-h-screen bg-cloud-canvas relative flex items-center justify-center px-4 py-12 overflow-hidden">
+      <div
+        aria-hidden
+        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-amethyst/40 blur-3xl pointer-events-none"
+      />
+      <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" />
 
-      <div className="relative w-full max-w-md animate-slide-up">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-cyan to-cyan-300 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <div className="relative z-10 w-full max-w-md animate-fade-in">
+        <div className="text-center mb-10">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 mb-6"
+          >
+            <span className="inline-flex w-9 h-9 items-center justify-center rounded-button bg-amethyst">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#000"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M12 2v8" />
                 <path d="m8 6 4-4 4 4" />
                 <path d="M16 18a4 4 0 0 0-8 0" />
               </svg>
-            </div>
-            <span className="text-2xl font-sora font-bold gradient-text">Terangi</span>
+            </span>
+            <span className="font-editorial text-3xl text-ink">Terangi</span>
           </Link>
-          <p className="text-text-secondary mt-3">Buat akun baru</p>
+          <h1 className="font-editorial text-4xl text-ink mb-2">Buat akun baru.</h1>
+          <p className="text-graphite">Bergabung dengan ribuan pengguna lainnya.</p>
         </div>
 
-        {/* Form */}
-        <div className="glass-card p-8">
+        <div className="glass-card p-10">
           <form onSubmit={handleRegister} className="space-y-5">
             <Input
               id="fullName"
@@ -118,7 +132,7 @@ export default function RegisterPage() {
             />
 
             {error && (
-              <div className="px-4 py-3 rounded-lg bg-danger/10 border border-danger/20 text-sm text-danger">
+              <div className="px-4 py-3 rounded-button bg-danger/10 border border-danger/20 text-sm text-danger">
                 {error}
               </div>
             )}
@@ -128,14 +142,15 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <div className="mt-6 text-center">
-            <p className="text-sm text-text-secondary">
-              Sudah punya akun?{' '}
-              <Link href="/login" className="text-accent-cyan hover:underline font-medium">
-                Masuk di sini
-              </Link>
-            </p>
-          </div>
+          <p className="mt-8 text-center text-sm text-graphite">
+            Sudah punya akun?{' '}
+            <Link
+              href="/login"
+              className="text-ink font-medium underline decoration-amethyst decoration-2 underline-offset-4 hover:decoration-ink transition-colors"
+            >
+              Masuk di sini
+            </Link>
+          </p>
         </div>
       </div>
     </div>

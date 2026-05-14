@@ -21,7 +21,6 @@ export default function ChatSessionPage() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.push('/login'); return; }
 
-      // Get user profile
       const { data: profile } = await supabase
         .from('profiles')
         .select('full_name')
@@ -30,7 +29,6 @@ export default function ChatSessionPage() {
 
       setCurrentUser({ id: user.id, full_name: profile?.full_name || 'User' });
 
-      // Get session
       const { data: sessionData } = await supabase
         .from('chat_sessions')
         .select('*, service_providers(*, profiles(full_name))')
@@ -63,7 +61,7 @@ export default function ChatSessionPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12">
         <div className="glass-card h-[500px] animate-pulse flex items-center justify-center">
-          <p className="text-text-secondary">Memuat sesi chat...</p>
+          <p className="text-graphite">Memuat sesi chat...</p>
         </div>
       </div>
     );
@@ -72,7 +70,7 @@ export default function ChatSessionPage() {
   if (!session || !currentUser) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 text-center">
-        <p className="text-text-secondary">Sesi chat tidak ditemukan.</p>
+        <p className="text-graphite">Sesi chat tidak ditemukan.</p>
       </div>
     );
   }
@@ -81,10 +79,14 @@ export default function ChatSessionPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 text-center">
         <div className="glass-card p-12">
-          <h2 className="text-xl font-sora font-bold text-text-primary mb-2">Sesi Telah Berakhir</h2>
-          <p className="text-text-secondary mb-6">Terima kasih telah menggunakan layanan Terangi.</p>
+          <h2 className="font-editorial text-3xl text-ink mb-3">
+            Sesi telah berakhir
+          </h2>
+          <p className="text-graphite mb-6">
+            Terima kasih telah menggunakan layanan Terangi.
+          </p>
           <button onClick={() => router.push('/chat')} className="btn-primary">
-            Kembali ke Daftar Konselor
+            Kembali ke daftar konselor
           </button>
         </div>
       </div>

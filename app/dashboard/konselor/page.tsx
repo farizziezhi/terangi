@@ -30,57 +30,44 @@ export default function KonselorDashboard() {
     load();
   }, []);
 
-  if (!provider) return <div className="p-8 text-text-secondary">Memuat...</div>;
+  if (!provider) return <div className="p-8 text-graphite">Memuat...</div>;
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-sora font-bold text-text-primary mb-1">Halo, {userName}! 🩺</h1>
-        <p className="text-text-secondary">Kelola sesi konseling dan jadwal Anda.</p>
+      <div className="mb-8">
+        <h1 className="font-editorial text-4xl md:text-5xl text-ink mb-2">
+          Halo, {userName}.
+        </h1>
+        <p className="text-graphite">
+          Kelola sesi konseling dan jadwal Anda.
+        </p>
       </div>
 
       <ConselorToggle providerId={provider.id} initialOnline={provider.is_online} />
 
-      {/* Stat Cards — compact row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 mb-8">
-        <Link href="/dashboard/konselor/jadwal" className="glass-card p-4 hover:border-amber-500/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-lg shrink-0">⏳</div>
-            <div>
-              <p className="text-2xl font-sora font-bold text-amber-400">{stats.pending}</p>
-              <p className="text-xs text-text-secondary">Menunggu</p>
-            </div>
-          </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 mb-8">
+        <Link href="/dashboard/konselor/jadwal" className="glass-card-hover p-6 block">
+          <p className="text-xs text-deep-plum uppercase tracking-wide mb-3">Menunggu</p>
+          <p className="font-editorial text-4xl text-ink">{stats.pending}</p>
+          <p className="text-xs text-graphite mt-1">Permintaan jadwal</p>
         </Link>
 
-        <Link href="/dashboard/konselor/chat" className="glass-card p-4 hover:border-emerald-500/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-lg shrink-0">💬</div>
-            <div>
-              <p className="text-2xl font-sora font-bold text-emerald-400">{stats.active}</p>
-              <p className="text-xs text-text-secondary">Chat Aktif</p>
-            </div>
-          </div>
+        <Link href="/dashboard/konselor/chat" className="glass-card-hover p-6 block">
+          <p className="text-xs text-deep-plum uppercase tracking-wide mb-3">Aktif</p>
+          <p className="font-editorial text-4xl text-ink">{stats.active}</p>
+          <p className="text-xs text-graphite mt-1">Sesi chat aktif</p>
         </Link>
 
-        <Link href="/dashboard/konselor/jadwal" className="glass-card p-4 hover:border-accent-cyan/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-accent-cyan/10 flex items-center justify-center text-lg shrink-0">📅</div>
-            <div>
-              <p className="text-sm font-sora font-semibold text-text-primary group-hover:text-accent-cyan transition-colors">Jadwal</p>
-              <p className="text-xs text-text-secondary">Kelola</p>
-            </div>
-          </div>
+        <Link href="/dashboard/konselor/jadwal" className="glass-card-hover p-6 block">
+          <p className="text-xs text-deep-plum uppercase tracking-wide mb-3">Jadwal</p>
+          <p className="font-medium text-ink">Kelola</p>
+          <p className="text-xs text-graphite mt-1">Lihat semua jadwal</p>
         </Link>
 
-        <Link href="/dashboard/konselor/chat" className="glass-card p-4 hover:border-blue-400/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-lg shrink-0">🖥️</div>
-            <div>
-              <p className="text-sm font-sora font-semibold text-text-primary group-hover:text-blue-400 transition-colors">Chat</p>
-              <p className="text-xs text-text-secondary">Buka Lobby</p>
-            </div>
-          </div>
+        <Link href="/dashboard/konselor/chat" className="glass-card-hover p-6 block">
+          <p className="text-xs text-deep-plum uppercase tracking-wide mb-3">Chat</p>
+          <p className="font-medium text-ink">Lobby</p>
+          <p className="text-xs text-graphite mt-1">Buka antrian chat</p>
         </Link>
       </div>
     </div>

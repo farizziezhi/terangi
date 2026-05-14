@@ -15,14 +15,14 @@ interface OnlineConselorListProps {
 export function OnlineConselorList({ conselors, onStartChat, isLoading }: OnlineConselorListProps) {
   if (isLoading) {
     return (
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="glass-card p-6 animate-pulse">
+          <div key={i} className="glass-card p-8 animate-pulse">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-bg-tertiary" />
+              <div className="w-12 h-12 rounded-full bg-cloud-canvas" />
               <div className="flex-1 space-y-2">
-                <div className="h-4 bg-bg-tertiary rounded w-3/4" />
-                <div className="h-3 bg-bg-tertiary rounded w-1/2" />
+                <div className="h-4 bg-cloud-canvas rounded w-3/4" />
+                <div className="h-3 bg-cloud-canvas rounded w-1/2" />
               </div>
             </div>
           </div>
@@ -32,13 +32,13 @@ export function OnlineConselorList({ conselors, onStartChat, isLoading }: Online
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-5 md:grid-cols-2">
       {conselors.map((conselor) => (
-        <Card key={conselor.id} hover className="animate-fade-in">
+        <Card key={conselor.id} hover padding="lg" className="animate-fade-in">
           <div className="flex items-start gap-4">
             {/* Avatar */}
             <div className="relative">
-              <div className="w-12 h-12 rounded-full bg-accent-cyan/20 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-amethyst flex items-center justify-center overflow-hidden">
                 {conselor.profiles.avatar_url ? (
                   <Image
                     src={conselor.profiles.avatar_url}
@@ -48,44 +48,39 @@ export function OnlineConselorList({ conselors, onStartChat, isLoading }: Online
                     className="w-12 h-12 rounded-full object-cover"
                   />
                 ) : (
-                  <span className="text-accent-cyan font-sora font-bold text-lg">
+                  <span className="text-ink font-medium text-lg">
                     {conselor.profiles.full_name.charAt(0)}
                   </span>
                 )}
               </div>
-              {/* Online indicator */}
-              <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-success rounded-full border-2 border-bg-secondary" />
+              <span className="absolute bottom-0 right-0 w-3 h-3 bg-success rounded-full border-2 border-porcelain" />
             </div>
 
             {/* Info */}
             <div className="flex-1 min-w-0">
-              <h3 className="font-sora font-semibold text-text-primary truncate">
+              <h3 className="font-medium text-ink truncate">
                 {conselor.profiles.full_name}
               </h3>
               {conselor.institution && (
-                <p className="text-xs text-text-secondary mt-0.5 truncate">{conselor.institution}</p>
+                <p className="text-xs text-deep-plum mt-0.5 truncate">{conselor.institution}</p>
               )}
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {conselor.specialization.slice(0, 3).map((spec) => (
-                  <Badge key={spec} variant="info">
-                    {spec}
+                  <Badge key={spec} variant="default">
+                    {spec.replace(/_/g, ' ')}
                   </Badge>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Action */}
-          <div className="mt-4 pt-4 border-t border-border/50">
+          <div className="mt-6 pt-5 border-t border-platinum">
             <Button
               onClick={() => onStartChat(conselor.id)}
               size="sm"
               className="w-full"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-              Mulai Chat
+              Mulai chat
             </Button>
           </div>
         </Card>

@@ -14,7 +14,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-1.5">
         {label && (
-          <label htmlFor={id} className="block text-sm font-medium text-text-secondary">
+          <label
+            htmlFor={id}
+            className="block text-xs font-medium text-graphite uppercase tracking-wide"
+          >
             {label}
           </label>
         )}
@@ -23,16 +26,18 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           id={id}
           className={cn(
             'input-base',
-            error && 'border-danger focus:ring-danger/50 focus:border-danger',
-            className
+            error && 'border-danger focus:border-danger focus:ring-danger/30',
+            className,
           )}
           {...props}
         />
         {error && <p className="text-xs text-danger">{error}</p>}
-        {helperText && !error && <p className="text-xs text-text-secondary">{helperText}</p>}
+        {helperText && !error && (
+          <p className="text-xs text-deep-plum">{helperText}</p>
+        )}
       </div>
     );
-  }
+  },
 );
 
 Input.displayName = 'Input';

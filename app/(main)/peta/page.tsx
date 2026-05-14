@@ -10,13 +10,12 @@ import type { Location, LocationCategory } from '@/types';
 const ServiceMap = dynamic(() => import('@/components/map/ServiceMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-[500px] md:h-[600px] bg-bg-secondary animate-pulse rounded-xl border border-border flex items-center justify-center">
-      <p className="text-text-secondary">Memuat peta...</p>
+    <div className="h-[500px] md:h-[600px] bg-porcelain animate-pulse rounded-card border border-platinum flex items-center justify-center">
+      <p className="text-graphite">Memuat peta...</p>
     </div>
   ),
 });
 
-// Mock data for demonstration (works without Supabase)
 const MOCK_LOCATIONS: Location[] = [
   { id: '1', name: 'Dinas Sosial DKI Jakarta', category: 'dinas_sosial', address: 'Jl. Merdeka Selatan No.8, Jakarta Pusat', phone: '(021) 3813295', latitude: -6.1754, longitude: 106.8272, operational_hours: 'Senin-Jumat 08:00-16:00' },
   { id: '2', name: 'RSUP Fatmawati', category: 'rumah_sakit', address: 'Jl. RS Fatmawati Raya, Jakarta Selatan', phone: '(021) 7501524', latitude: -6.2929, longitude: 106.7936, operational_hours: '24 Jam' },
@@ -42,12 +41,14 @@ export default function PetaPage() {
     : locations;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-sora font-bold text-text-primary mb-2">Peta Layanan Sosial</h1>
-        <p className="text-text-secondary">
-          Temukan lokasi layanan sosial terdekat dari posisi Anda.
+    <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mb-10">
+        <h1 className="font-editorial text-4xl md:text-5xl text-ink mb-3">
+          Peta layanan sosial
+        </h1>
+        <p className="text-graphite max-w-2xl">
+          Temukan lokasi layanan sosial terdekat dari posisi Anda — dinas
+          sosial, rumah sakit, pusat krisis, dan lainnya.
         </p>
       </div>
 
@@ -55,47 +56,53 @@ export default function PetaPage() {
       <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setSelectedCategory(null)}
-          className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+          className={`px-4 py-1.5 rounded-badge text-sm font-medium border transition-colors ${
             !selectedCategory
-              ? 'bg-accent-cyan/20 text-accent-cyan border border-accent-cyan/30'
-              : 'bg-bg-tertiary text-text-secondary border border-border hover:border-border/80'
+              ? 'bg-ink text-porcelain border-ink'
+              : 'bg-transparent text-graphite border-platinum hover:border-graphite'
           }`}
         >
           Semua
         </button>
-        {ALL_CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
-              selectedCategory === cat
-                ? 'text-white border'
-                : 'bg-bg-tertiary text-text-secondary border border-border hover:border-border/80'
-            }`}
-            style={
-              selectedCategory === cat
-                ? { backgroundColor: `${CATEGORY_COLORS[cat]}33`, color: CATEGORY_COLORS[cat], borderColor: `${CATEGORY_COLORS[cat]}50` }
-                : {}
-            }
-          >
-            {CATEGORY_LABELS[cat]}
-          </button>
-        ))}
+        {ALL_CATEGORIES.map((cat) => {
+          const isActive = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              onClick={() =>
+                setSelectedCategory(cat === selectedCategory ? null : cat)
+              }
+              className={`px-4 py-1.5 rounded-badge text-sm font-medium border transition-colors ${
+                isActive
+                  ? 'border-ink text-ink'
+                  : 'border-platinum text-graphite hover:border-graphite'
+              }`}
+              style={
+                isActive
+                  ? {
+                      backgroundColor: `${CATEGORY_COLORS[cat]}55`,
+                    }
+                  : {}
+              }
+            >
+              {CATEGORY_LABELS[cat]}
+            </button>
+          );
+        })}
       </div>
 
       {/* Geo status */}
       {geoLoading && (
-        <div className="mb-4 px-4 py-2 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20 text-sm text-accent-cyan">
-          📍 Mendeteksi lokasi Anda...
+        <div className="mb-4 px-4 py-2.5 rounded-button bg-amethyst/30 border border-amethyst text-sm text-ink">
+          Mendeteksi lokasi Anda...
         </div>
       )}
       {geoError && (
-        <div className="mb-4 px-4 py-2 rounded-lg bg-warning/10 border border-warning/20 text-sm text-warning">
-          ⚠️ {geoError} — Menampilkan lokasi default (Jakarta).
+        <div className="mb-4 px-4 py-2.5 rounded-button bg-warning/10 border border-warning/30 text-sm text-graphite">
+          {geoError} — Menampilkan lokasi default (Jakarta).
         </div>
       )}
 
-      {/* Map */}
       <ServiceMap
         locations={filteredLocations}
         userLat={latitude ?? undefined}
@@ -103,27 +110,30 @@ export default function PetaPage() {
       />
 
       {/* Location list */}
-      <div className="mt-8">
-        <h2 className="text-xl font-sora font-bold text-text-primary mb-4">
-          {filteredLocations.length} Lokasi Ditemukan
+      <div className="mt-12">
+        <h2 className="font-editorial text-3xl text-ink mb-6">
+          {filteredLocations.length} lokasi ditemukan
         </h2>
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-2 gap-5">
           {filteredLocations.map((loc) => (
-            <div key={loc.id} className="glass-card-hover p-5 animate-fade-in">
-              <div className="flex items-start justify-between mb-2">
-                <h3 className="font-sora font-semibold text-text-primary">{loc.name}</h3>
+            <div
+              key={loc.id}
+              className="glass-card-hover p-6 animate-fade-in"
+            >
+              <div className="flex items-start justify-between mb-3 gap-3">
+                <h3 className="font-medium text-ink">{loc.name}</h3>
                 <Badge variant="info">{CATEGORY_LABELS[loc.category]}</Badge>
               </div>
-              <p className="text-sm text-text-secondary mb-1">📍 {loc.address}</p>
+              <p className="text-sm text-graphite mb-1">📍 {loc.address}</p>
               {loc.operational_hours && (
-                <p className="text-xs text-text-secondary">🕐 {loc.operational_hours}</p>
+                <p className="text-xs text-deep-plum">🕐 {loc.operational_hours}</p>
               )}
               {loc.phone && (
                 <a
                   href={`tel:${loc.phone.replace(/[() -]/g, '')}`}
-                  className="inline-flex items-center gap-1 mt-3 text-sm text-accent-cyan hover:underline"
+                  className="inline-flex items-center gap-1.5 mt-4 text-sm text-ink font-medium underline decoration-amethyst decoration-2 underline-offset-4 hover:decoration-ink transition-colors"
                 >
-                  📞 {loc.phone}
+                  {loc.phone}
                 </a>
               )}
             </div>

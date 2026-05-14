@@ -1,97 +1,215 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+/*
+ * Terangi — Gleap-inspired global styles.
+ *
+ * Light Cloud Canvas base, Porcelain cards, Ink/Graphite text, Amethyst as the
+ * single interaction accent. Component classes (.glass-card, .neo-card,
+ * .btn-primary, .input-base, etc.) are reused from the legacy stack but
+ * remapped to the new visual language.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0A0F1A;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1F2937;
-  --border: #374151;
-  --text-primary: #F9FAFB;
-  --text-secondary: #9CA3AF;
-  --accent-cyan: #06B6D4;
-  --accent-cyan-dim: #0E7490;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  --panic-btn: #DC2626;
-  --panic-btn-hover: #B91C1C;
+  /* Brand colors */
+  --color-cloud-canvas: #f5f2f0;
+  --color-porcelain-surface: #ffffff;
+  --color-graphite-text: #333333;
+  --color-ink-text: #000000;
+  --color-platinum-border: #d6d6d6;
+  --color-silver-detail: #bcbcbc;
+  --color-deep-plum: #7b7b7b;
+  --color-amethyst-accent: #f1ccff;
+  --color-sky-blue-highlight: #91e0ff;
+
+  /* Surface aliases */
+  --bg-primary: #f5f2f0;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #efebe9;
+  --border: #d6d6d6;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #7b7b7b;
+
+  /* Functional colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Layout tokens */
+  --page-max-width: 1200px;
+  --section-gap: 30px;
+  --card-padding: 40px;
+  --element-gap: 16px;
+
+  /* Radius tokens */
+  --radius-button: 10px;
+  --radius-badge: 10px;
+  --radius-card: 24px;
+  --radius-large: 42px;
+
+  /* Shadow tokens */
+  --shadow-md: rgba(0, 0, 0, 0.04) 0px 8px 16px 0px;
+  --shadow-subtle: rgba(16, 24, 40, 0.05) 0px 1px 2px 0px;
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    font-feature-settings: "ss01", "cv11";
   }
 
   body {
-    @apply bg-bg-primary text-text-primary font-inter antialiased;
+    @apply bg-cloud-canvas text-ink antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-sora;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", "PP Editorial New", ui-serif, Georgia, serif;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
   }
 
-  /* Custom scrollbar for dark theme */
+  /* Custom scrollbar — soft and minimal */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-bg-primary;
+    background: var(--bg-primary);
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-bg-tertiary rounded-full;
+    background: var(--color-platinum-border);
+    border-radius: 999px;
+    border: 2px solid var(--bg-primary);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-border;
+    background: var(--color-silver-detail);
+  }
+
+  /* Soft dotted background pattern (replaces the old hard grid) */
+  .bg-grid-pattern {
+    background-image: radial-gradient(
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
   }
 }
 
 @layer components {
+  /*
+   * Cards
+   * `glass-card` and `neo-card` are kept as aliases so existing markup keeps
+   * working. Both render the Gleap "Product Feature Card": Porcelain surface,
+   * 24px radius, soft elevation.
+   */
+  .neo-card,
   .glass-card {
-    @apply bg-bg-secondary/80 backdrop-blur-md border border-border/50 rounded-xl;
+    @apply bg-porcelain border border-platinum rounded-card shadow-md;
   }
 
+  .neo-card-hover,
   .glass-card-hover {
-    @apply glass-card transition-all duration-300 hover:border-accent-cyan/30 hover:shadow-lg hover:shadow-accent-cyan/5;
+    @apply neo-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-graphite/20;
   }
 
-  .gradient-text {
-    @apply bg-gradient-to-r from-accent-cyan to-cyan-300 bg-clip-text text-transparent;
-  }
-
+  /* Inputs */
   .input-base {
-    @apply w-full px-4 py-3 bg-bg-tertiary border border-border rounded-lg text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:ring-2 focus:ring-accent-cyan/50 focus:border-accent-cyan transition-all duration-200;
+    @apply w-full px-4 py-3 bg-porcelain border border-platinum rounded-button
+           text-ink placeholder:text-deep-plum/70
+           focus:outline-none focus:border-ink focus:ring-2 focus:ring-amethyst/40
+           transition-all duration-200;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Buttons — Gleap component recipes */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-button
+           font-medium text-sm
+           border transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    letter-spacing: -0.01em;
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-accent-cyan text-bg-primary font-sora font-semibold rounded-lg hover:bg-accent-cyan-dim transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply btn-base bg-amethyst text-ink border-amethyst
+           hover:bg-amethyst/80 hover:border-amethyst/80;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-bg-tertiary text-text-primary font-sora font-semibold rounded-lg border border-border hover:border-accent-cyan/50 hover:bg-bg-tertiary/80 transition-all duration-200 active:scale-[0.98];
+    @apply btn-base bg-transparent text-ink border-ink
+           hover:bg-ink hover:text-porcelain;
+  }
+
+  .btn-affirmative {
+    @apply btn-base bg-ink text-porcelain border-ink
+           hover:bg-graphite hover:border-graphite;
   }
 
   .btn-danger {
-    @apply px-6 py-3 bg-danger text-white font-sora font-semibold rounded-lg hover:bg-red-700 transition-all duration-200 active:scale-[0.98];
+    @apply btn-base bg-danger text-porcelain border-danger
+           hover:bg-danger/90 hover:border-danger/90;
   }
 
+  .btn-ghost {
+    @apply btn-base bg-transparent text-graphite border-transparent
+           hover:bg-cloud-canvas hover:text-ink;
+  }
+
+  /* Section helpers */
   .section-title {
-    @apply text-2xl md:text-3xl font-sora font-bold text-text-primary;
+    @apply font-editorial text-4xl md:text-5xl text-ink leading-tight;
+    letter-spacing: -0.01em;
   }
 
   .section-subtitle {
-    @apply text-text-secondary text-base md:text-lg max-w-2xl;
+    @apply text-graphite text-lg md:text-xl;
+  }
+
+  /* Marquee — kept light, used decoratively if at all */
+  .marquee-container {
+    @apply relative flex overflow-x-hidden bg-amethyst text-ink
+           font-medium text-sm py-3 whitespace-nowrap;
+  }
+
+  /* Pill/Badge for navigation and metadata */
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1
+           rounded-badge text-xs font-medium
+           bg-transparent text-graphite border border-cloud-canvas;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-page mx-auto px-4 sm:px-6 lg:px-8;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Animation aliases — keep names but point at gentler keyframes */
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
   }
 }

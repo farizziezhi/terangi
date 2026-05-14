@@ -112,11 +112,14 @@ export const CATEGORY_LABELS: Record<LocationCategory, string> = {
   posko_bencana: 'Posko Bencana',
 };
 
+// Palette aligned with the Gleap-inspired theme — amethyst/sky-blue for
+// service-style categories, and functional warm tones for emergency-relevant
+// categories so they stay legible on the map and in filter pills.
 export const CATEGORY_COLORS: Record<LocationCategory, string> = {
-  dinas_sosial: '#06B6D4',
-  panti_rehabilitasi: '#8B5CF6',
-  rumah_sakit: '#EF4444',
-  pusat_krisis: '#F59E0B',
-  lembaga_perlindungan_anak: '#10B981',
-  posko_bencana: '#F97316',
+  dinas_sosial: '#91e0ff',
+  panti_rehabilitasi: '#f1ccff',
+  rumah_sakit: '#fca5a5',
+  pusat_krisis: '#fdba74',
+  lembaga_perlindungan_anak: '#bbf7d0',
+  posko_bencana: '#fed7aa',
 };

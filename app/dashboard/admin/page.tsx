@@ -44,49 +44,63 @@ export default function AdminOverviewPage() {
   }, []);
 
   const cards = [
-    { label: 'Total Pengguna', value: stats.totalUsers, icon: '👥', color: 'bg-blue-500/10 text-blue-400' },
-    { label: 'Total Konselor', value: stats.totalKonselor, icon: '🧑‍⚕️', color: 'bg-accent-cyan/10 text-accent-cyan' },
-    { label: 'Jadwal Pending', value: stats.pendingAppointments, icon: '⏳', color: 'bg-amber-500/10 text-amber-400' },
-    { label: 'Lokasi Layanan', value: stats.totalLocations, icon: '📍', color: 'bg-emerald-500/10 text-emerald-400' },
+    { label: 'Total Pengguna', value: stats.totalUsers, accent: 'bg-sky-blue/40' },
+    { label: 'Total Konselor', value: stats.totalKonselor, accent: 'bg-amethyst' },
+    { label: 'Jadwal Pending', value: stats.pendingAppointments, accent: 'bg-warning/20' },
+    { label: 'Lokasi Layanan', value: stats.totalLocations, accent: 'bg-success/15' },
   ];
 
   return (
     <div className="max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-sora font-bold text-text-primary mb-2">Halo, {userName}! 🛡️</h1>
-        <p className="text-text-secondary">Kelola konselor, jadwal, dan layanan Terangi.</p>
+      <div className="mb-10">
+        <h1 className="font-editorial text-4xl md:text-5xl text-ink mb-2">
+          Halo, {userName}.
+        </h1>
+        <p className="text-graphite">
+          Kelola konselor, jadwal, dan layanan Terangi.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {cards.map((card) => (
-          <div key={card.label} className="glass-card p-6">
+          <div key={card.label} className="glass-card p-8">
             {loading ? (
               <div className="animate-pulse h-16" />
             ) : (
               <>
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-3 ${card.color}`}>
-                  {card.icon}
-                </div>
-                <p className="text-3xl font-sora font-bold text-text-primary">{card.value}</p>
-                <p className="text-sm text-text-secondary mt-1">{card.label}</p>
+                <div className={`w-2 h-2 rounded-full ${card.accent} mb-5`} />
+                <p className="font-editorial text-4xl text-ink">{card.value}</p>
+                <p className="text-sm text-graphite mt-1">{card.label}</p>
               </>
             )}
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <a href="/dashboard/admin/konselor" className="glass-card p-6 hover:border-accent-cyan/40 transition-colors group">
-          <h3 className="text-lg font-sora font-semibold text-text-primary mb-2 group-hover:text-accent-cyan transition-colors">
-            Kelola Konselor →
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <a href="/dashboard/admin/konselor" className="glass-card-hover p-8 group block">
+          <h3 className="font-editorial text-2xl text-ink mb-2 group-hover:text-ink">
+            Kelola Konselor
           </h3>
-          <p className="text-sm text-text-secondary">Promosikan user menjadi konselor, atur spesialisasi, dan kelola data konselor.</p>
+          <p className="text-sm text-graphite mb-5">
+            Promosikan user menjadi konselor, atur spesialisasi, dan kelola data konselor.
+          </p>
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-ink group-hover:gap-2 transition-all">
+            Buka
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </span>
         </a>
-        <a href="/dashboard/admin/jadwal" className="glass-card p-6 hover:border-accent-cyan/40 transition-colors group">
-          <h3 className="text-lg font-sora font-semibold text-text-primary mb-2 group-hover:text-accent-cyan transition-colors">
-            Kelola Jadwal →
+        <a href="/dashboard/admin/jadwal" className="glass-card-hover p-8 group block">
+          <h3 className="font-editorial text-2xl text-ink mb-2">
+            Kelola Jadwal
           </h3>
-          <p className="text-sm text-text-secondary">Lihat semua jadwal, assign konselor ke jadwal yang belum di-assign.</p>
+          <p className="text-sm text-graphite mb-5">
+            Lihat semua jadwal, assign konselor ke jadwal yang belum di-assign.
+          </p>
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-ink group-hover:gap-2 transition-all">
+            Buka
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </span>
         </a>
       </div>
     </div>

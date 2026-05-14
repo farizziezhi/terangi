@@ -17,7 +17,6 @@ export function ConselorToggle({ providerId, initialOnline }: ConselorToggleProp
     const supabase = createClient();
     const newStatus = !isOnline;
 
-    // Update provider status
     await supabase
       .from('service_providers')
       .update({
@@ -26,7 +25,6 @@ export function ConselorToggle({ providerId, initialOnline }: ConselorToggleProp
       })
       .eq('id', providerId);
 
-    // If going offline, end all active sessions
     if (!newStatus) {
       await supabase
         .from('chat_sessions')
@@ -40,22 +38,32 @@ export function ConselorToggle({ providerId, initialOnline }: ConselorToggleProp
   };
 
   return (
-    <div className="flex items-center gap-4 p-4 glass-card rounded-xl">
+    <div className="glass-card p-6 flex items-center gap-4">
       <div className="flex-1">
-        <p className="font-sora font-semibold text-text-primary">Status Online</p>
-        <p className="text-sm text-text-secondary mt-0.5">
-          {isOnline ? 'Anda saat ini menerima chat dari pengguna' : 'Anda sedang offline'}
+        <div className="flex items-center gap-2">
+          <span
+            className={`w-2 h-2 rounded-full ${
+              isOnline ? 'bg-success' : 'bg-platinum'
+            }`}
+          />
+          <p className="font-medium text-ink">Status Online</p>
+        </div>
+        <p className="text-sm text-graphite mt-1">
+          {isOnline
+            ? 'Anda saat ini menerima chat dari pengguna.'
+            : 'Anda sedang offline. Aktifkan untuk menerima chat.'}
         </p>
       </div>
       <button
         onClick={handleToggle}
         disabled={loading}
-        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-all duration-300 ${
-          isOnline ? 'bg-success' : 'bg-bg-tertiary'
-        } ${loading ? 'opacity-50' : ''}`}
+        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors ${
+          isOnline ? 'bg-amethyst' : 'bg-platinum'
+        } ${loading ? 'opacity-60' : ''}`}
+        aria-label={isOnline ? 'Set offline' : 'Set online'}
       >
         <span
-          className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-300 ${
+          className={`inline-block h-5 w-5 transform rounded-full bg-porcelain shadow-subtle transition-transform ${
             isOnline ? 'translate-x-6' : 'translate-x-1'
           }`}
         />

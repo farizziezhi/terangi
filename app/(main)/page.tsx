@@ -2,167 +2,198 @@ import Link from 'next/link';
 
 const FEATURES = [
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-    ),
     title: 'Chat Konselor',
-    description: 'Berbicara langsung dengan konselor profesional secara realtime. Privasi terjaga — pesan tidak disimpan.',
+    description:
+      'Berbicara langsung dengan konselor profesional secara real-time, dengan privasi yang dijamin penuh.',
     href: '/chat',
-    color: 'from-cyan-500 to-blue-500',
+    accent: 'bg-amethyst',
   },
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-    ),
     title: 'Peta Layanan',
-    description: 'Temukan lokasi layanan sosial terdekat — dinas sosial, rumah sakit, pusat krisis, dan lainnya.',
+    description:
+      'Temukan dinas sosial, rumah sakit, atau pusat krisis terdekat dengan navigasi yang ringkas.',
     href: '/peta',
-    color: 'from-emerald-500 to-teal-500',
+    accent: 'bg-sky-blue',
   },
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
-    title: 'Jadwalkan Sesi',
-    description: 'Buat janji temu dengan konselor — pilih sesi daring (online) atau luring (tatap muka).',
+    title: 'Jadwal Sesi',
+    description:
+      'Atur janji temu daring atau tatap muka pada waktu yang paling sesuai untuk Anda.',
     href: '/jadwal',
-    color: 'from-violet-500 to-purple-500',
+    accent: 'bg-cloud-canvas',
   },
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-      </svg>
-    ),
-    title: 'Kontak Darurat',
-    description: 'Akses cepat ke nomor darurat nasional — polisi, ambulans, hotline anak, dan PMI.',
+    title: 'Darurat',
+    description:
+      'Akses cepat ke kontak polisi, ambulans, dan hotline krisis ketika Anda membutuhkan.',
     href: '/darurat',
-    color: 'from-red-500 to-orange-500',
+    accent: 'bg-danger/10',
   },
 ];
 
 const STEPS = [
-  { step: '01', title: 'Daftar Akun', desc: 'Buat akun gratis dalam hitungan detik' },
-  { step: '02', title: 'Pilih Layanan', desc: 'Chat, jadwalkan sesi, atau cari lokasi bantuan' },
-  { step: '03', title: 'Dapatkan Bantuan', desc: 'Terhubung dengan konselor atau layanan terdekat' },
+  {
+    step: '01',
+    title: 'Daftar Akun',
+    desc: 'Buat akun gratis dalam hitungan detik. Tanpa proses berbelit.',
+  },
+  {
+    step: '02',
+    title: 'Pilih Bantuan',
+    desc: 'Mulai chat, atur jadwal, atau cari lokasi layanan terdekat.',
+  },
+  {
+    step: '03',
+    title: 'Terhubung',
+    desc: 'Dapatkan dukungan dari konselor terverifikasi atau layanan resmi.',
+  },
 ];
 
 export default function HomePage() {
   return (
-    <div className="relative">
+    <div className="bg-cloud-canvas min-h-screen">
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        {/* Background effects */}
-        <div className="absolute inset-0 bg-gradient-to-b from-accent-cyan/5 via-transparent to-transparent" />
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-accent-cyan/5 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 md:pt-32 md:pb-32">
-          <div className="text-center max-w-4xl mx-auto">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 mb-8 animate-fade-in">
-              <span className="w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
-              <span className="text-sm text-accent-cyan font-medium">Platform Layanan Sosial Digital</span>
-            </div>
+        {/* Decorative soft amethyst orb */}
+        <div
+          aria-hidden
+          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-amethyst/40 blur-3xl pointer-events-none"
+        />
 
-            {/* Heading */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-sora font-bold text-text-primary leading-tight mb-6 animate-slide-up">
-              Membawa{' '}
-              <span className="gradient-text">Cahaya Informasi</span>
+        <div className="relative max-w-page mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 md:pt-28 md:pb-32">
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+            <span className="pill mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-amethyst" />
+              Platform layanan sosial digital
+            </span>
+
+            <h1 className="font-editorial text-5xl md:text-6xl lg:text-7xl text-ink leading-[1.1] mb-6">
+              Membawa cahaya
               <br />
-              ke dalam Masalah Sosial
+              ke masalah sosial.
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-10 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-              Menghubungkan masyarakat rentan dengan pekerja sosial, konselor profesional, dan layanan bantuan terdekat secara cepat, aman, dan mudah diakses.
+            <p className="text-lg md:text-xl text-graphite max-w-2xl mb-10 leading-relaxed">
+              Terangi menghubungkan Anda dengan pekerja sosial, konselor
+              profesional, dan layanan bantuan terdekat. Aman, privat, dan mudah
+              diakses.
             </p>
 
-            {/* CTA */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              <Link
-                href="/register"
-                className="btn-primary text-lg px-8 py-4 rounded-xl shadow-lg shadow-accent-cyan/20 hover:shadow-xl hover:shadow-accent-cyan/30"
-              >
-                Mulai Sekarang — Gratis
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/register" className="btn-primary text-base px-6 py-3">
+                Mulai sekarang
               </Link>
-              <Link
-                href="/peta"
-                className="btn-secondary text-lg px-8 py-4 rounded-xl"
-              >
-                🗺️ Lihat Peta Layanan
+              <Link href="/peta" className="btn-secondary text-base px-6 py-3">
+                Jelajahi peta layanan
               </Link>
             </div>
+
+            <p className="mt-8 text-xs text-deep-plum">
+              Gratis untuk semua pengguna · Tidak menyimpan data sensitif
+            </p>
           </div>
         </div>
-
-        {/* Divider wave */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       </section>
 
       {/* Features Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-        <div className="text-center mb-16">
-          <h2 className="section-title mb-4">Layanan yang Kami Sediakan</h2>
-          <p className="section-subtitle mx-auto">
-            Akses berbagai layanan sosial digital yang dirancang untuk membantu Anda dalam situasi sulit.
-          </p>
-        </div>
+      <section className="bg-cloud-canvas py-20 md:py-24">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-deep-plum mb-3">
+                Apa yang kami tawarkan
+              </p>
+              <h2 className="font-editorial text-4xl md:text-5xl text-ink leading-tight max-w-xl">
+                Empat cara untuk mendapatkan bantuan.
+              </h2>
+            </div>
+            <p className="text-graphite max-w-md">
+              Setiap layanan dirancang untuk memberi rasa aman, kecepatan
+              respons, dan akses ke ahli yang tepat.
+            </p>
+          </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {FEATURES.map((feature, i) => (
-            <Link
-              key={feature.title}
-              href={feature.href}
-              className="group glass-card-hover p-8 animate-fade-in"
-              style={{ animationDelay: `${i * 0.1}s` }}
-            >
-              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 text-white group-hover:scale-110 transition-transform duration-300`}>
-                {feature.icon}
-              </div>
-              <h3 className="text-xl font-sora font-bold text-text-primary mb-2 group-hover:text-accent-cyan transition-colors">
-                {feature.title}
-              </h3>
-              <p className="text-text-secondary leading-relaxed">{feature.description}</p>
-              <div className="mt-4 inline-flex items-center gap-1 text-sm text-accent-cyan opacity-0 group-hover:opacity-100 transition-opacity">
-                Selengkapnya
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </div>
-            </Link>
-          ))}
+          <div className="grid md:grid-cols-2 gap-6">
+            {FEATURES.map((feature) => (
+              <Link
+                key={feature.title}
+                href={feature.href}
+                className="glass-card-hover p-10 group block"
+              >
+                <div
+                  className={`inline-flex w-12 h-12 rounded-button items-center justify-center ${feature.accent} mb-6`}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#000"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </div>
+                <h3 className="font-editorial text-2xl text-ink mb-3">
+                  {feature.title}
+                </h3>
+                <p className="text-graphite leading-relaxed mb-6">
+                  {feature.description}
+                </p>
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-ink group-hover:gap-2 transition-all">
+                  Pelajari
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <section className="bg-porcelain py-20 md:py-24 border-y border-platinum">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="section-title mb-4">Cara Kerja</h2>
-            <p className="section-subtitle mx-auto">
-              Tiga langkah sederhana untuk mendapatkan bantuan yang Anda butuhkan.
+            <p className="text-xs font-medium uppercase tracking-wider text-deep-plum mb-3">
+              Tiga langkah mudah
             </p>
+            <h2 className="font-editorial text-4xl md:text-5xl text-ink leading-tight">
+              Cara kerja Terangi.
+            </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {STEPS.map((step, i) => (
-              <div key={step.step} className="text-center animate-fade-in" style={{ animationDelay: `${i * 0.15}s` }}>
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 mb-5">
-                  <span className="text-2xl font-sora font-bold gradient-text">{step.step}</span>
-                </div>
-                <h3 className="text-lg font-sora font-bold text-text-primary mb-2">{step.title}</h3>
-                <p className="text-text-secondary">{step.desc}</p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {STEPS.map((step) => (
+              <div
+                key={step.step}
+                className="rounded-card border border-platinum p-10 bg-cloud-canvas"
+              >
+                <span className="font-editorial text-5xl text-ink/20">
+                  {step.step}
+                </span>
+                <h3 className="font-editorial text-2xl text-ink mt-4 mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-graphite leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -170,23 +201,38 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="border-t border-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
-          <div className="glass-card p-12 md:p-16 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-accent-cyan/5 to-transparent" />
+      <section className="bg-cloud-canvas py-20 md:py-24">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-large bg-ink p-12 md:p-16 text-center relative overflow-hidden">
+            <div
+              aria-hidden
+              className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-amethyst/30 blur-3xl pointer-events-none"
+            />
+            <div
+              aria-hidden
+              className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-sky-blue/20 blur-3xl pointer-events-none"
+            />
+
             <div className="relative">
-              <h2 className="text-3xl md:text-4xl font-sora font-bold text-text-primary mb-4">
-                Butuh Bantuan Sekarang?
+              <h2 className="font-editorial text-4xl md:text-5xl text-porcelain leading-tight mb-5 max-w-2xl mx-auto">
+                Butuh bantuan sekarang?
               </h2>
-              <p className="text-text-secondary text-lg mb-8 max-w-lg mx-auto">
-                Jangan ragu untuk menghubungi kami. Tim konselor siap membantu Anda.
+              <p className="text-platinum/90 text-lg max-w-xl mx-auto mb-8">
+                Jangan dipendam sendiri. Konselor kami siap mendengarkan cerita
+                Anda, kapan pun Anda butuh.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link href="/chat" className="btn-primary text-lg px-8 py-4 rounded-xl">
-                  💬 Chat Sekarang
+              <div className="flex flex-col sm:flex-row justify-center gap-3">
+                <Link
+                  href="/chat"
+                  className="btn-primary px-6 py-3"
+                >
+                  Mulai chat
                 </Link>
-                <Link href="/darurat" className="btn-danger text-lg px-8 py-4 rounded-xl">
-                  🚨 Kontak Darurat
+                <Link
+                  href="/darurat"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-button bg-porcelain/10 text-porcelain border border-porcelain/20 hover:bg-porcelain/20 transition-colors text-sm font-medium"
+                >
+                  Kontak darurat
                 </Link>
               </div>
             </div>
@@ -195,21 +241,32 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <footer className="bg-cloud-canvas border-t border-platinum">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-md bg-gradient-to-br from-accent-cyan to-cyan-300 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0F1A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <span className="inline-flex w-7 h-7 items-center justify-center rounded-button bg-amethyst">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M12 2v8" />
                   <path d="m8 6 4-4 4 4" />
                   <path d="M16 18a4 4 0 0 0-8 0" />
                 </svg>
-              </div>
-              <span className="font-sora font-bold gradient-text">Terangi</span>
+              </span>
+              <span className="font-editorial text-xl text-ink">Terangi</span>
             </div>
-            <p className="text-sm text-text-secondary">
-              © {new Date().getFullYear()} Terangi. Membawa cahaya informasi ke dalam masalah sosial.
+            <p className="text-sm text-deep-plum">
+              © {new Date().getFullYear()} Terangi. Membawa cahaya, satu sesi
+              pada satu waktu.
             </p>
           </div>
         </div>

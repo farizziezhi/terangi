@@ -33,68 +33,76 @@ export default function UserDashboard() {
   const { bookings, loading } = useBookings(userId ?? undefined);
   const recentBookings = bookings.slice(0, 3);
 
+  const quickActions = [
+    { href: '/dashboard/user/chat', title: 'Chat', desc: 'Konselor', accent: 'bg-amethyst' },
+    { href: '/dashboard/user/jadwal', title: 'Jadwal', desc: 'Buat sesi', accent: 'bg-sky-blue/40' },
+    { href: '/dashboard/user/riwayat', title: 'Riwayat', desc: 'Lihat semua', accent: 'bg-cloud-canvas' },
+    { href: '/peta', title: 'Peta', desc: 'Layanan', accent: 'bg-success/15' },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-sora font-bold text-text-primary mb-1">Halo, {userName}! 👋</h1>
-        <p className="text-text-secondary">Selamat datang di dashboard Anda.</p>
+      <div className="mb-8">
+        <h1 className="font-editorial text-4xl md:text-5xl text-ink mb-2">
+          Halo, {userName}.
+        </h1>
+        <p className="text-graphite">Selamat datang di dashboard Anda.</p>
       </div>
 
-      {/* Quick Actions — compact 4-col grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-        <Link href="/dashboard/user/chat" className="glass-card p-4 hover:border-accent-cyan/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-accent-cyan/10 flex items-center justify-center text-lg shrink-0">💬</div>
-            <div>
-              <p className="text-sm font-sora font-semibold text-text-primary group-hover:text-accent-cyan transition-colors">Chat</p>
-              <p className="text-xs text-text-secondary">Konselor</p>
+      {/* Quick Actions */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+        {quickActions.map((a) => (
+          <Link
+            key={a.href}
+            href={a.href}
+            className="glass-card-hover p-6 block group"
+          >
+            <div
+              className={`w-9 h-9 rounded-button ${a.accent} flex items-center justify-center mb-4`}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#000"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </div>
-          </div>
-        </Link>
-
-        <Link href="/dashboard/user/jadwal" className="glass-card p-4 hover:border-blue-400/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-lg shrink-0">📅</div>
-            <div>
-              <p className="text-sm font-sora font-semibold text-text-primary group-hover:text-blue-400 transition-colors">Jadwal</p>
-              <p className="text-xs text-text-secondary">Buat Sesi</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/dashboard/user/riwayat" className="glass-card p-4 hover:border-amber-400/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-lg shrink-0">📋</div>
-            <div>
-              <p className="text-sm font-sora font-semibold text-text-primary group-hover:text-amber-400 transition-colors">Riwayat</p>
-              <p className="text-xs text-text-secondary">Lihat</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/peta" className="glass-card p-4 hover:border-emerald-400/40 transition-colors group">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-lg shrink-0">🗺️</div>
-            <div>
-              <p className="text-sm font-sora font-semibold text-text-primary group-hover:text-emerald-400 transition-colors">Peta</p>
-              <p className="text-xs text-text-secondary">Layanan</p>
-            </div>
-          </div>
-        </Link>
+            <p className="font-medium text-ink">{a.title}</p>
+            <p className="text-xs text-graphite mt-0.5">{a.desc}</p>
+          </Link>
+        ))}
       </div>
 
       {/* Notifications */}
       {notifications.length > 0 && (
-        <div className="mb-8">
-          <h2 className="text-lg font-sora font-bold text-text-primary mb-4">Notifikasi Terbaru</h2>
+        <div className="mb-10">
+          <h2 className="font-editorial text-2xl text-ink mb-4">
+            Notifikasi terbaru
+          </h2>
           <div className="space-y-2">
             {notifications.map((n) => (
-              <Card key={n.id} className={`${n.is_read ? 'opacity-60' : ''}`} padding="sm">
+              <Card
+                key={n.id}
+                className={n.is_read ? 'opacity-60' : ''}
+                padding="sm"
+              >
                 <div className="flex items-start gap-3">
-                  <span className={`mt-0.5 w-2 h-2 rounded-full ${n.is_read ? 'bg-border' : 'bg-accent-cyan'}`} />
+                  <span
+                    className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                      n.is_read ? 'bg-platinum' : 'bg-amethyst'
+                    }`}
+                  />
                   <div>
-                    <p className="text-sm font-medium text-text-primary">{n.title}</p>
-                    <p className="text-xs text-text-secondary">{n.body}</p>
+                    <p className="text-sm font-medium text-ink">{n.title}</p>
+                    <p className="text-xs text-graphite mt-0.5">{n.body}</p>
                   </div>
                 </div>
               </Card>
@@ -106,15 +114,27 @@ export default function UserDashboard() {
       {/* Recent Bookings */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-sora font-bold text-text-primary">Jadwal Terbaru</h2>
-          <Link href="/dashboard/user/riwayat"><Button variant="ghost" size="sm">Lihat Semua</Button></Link>
+          <h2 className="font-editorial text-2xl text-ink">Jadwal terbaru</h2>
+          <Link href="/dashboard/user/riwayat">
+            <Button variant="ghost" size="sm">Lihat semua</Button>
+          </Link>
         </div>
         {loading ? (
-          <div className="space-y-4">{[1,2].map(i => <div key={i} className="glass-card p-6 animate-pulse h-28" />)}</div>
+          <div className="space-y-4">
+            {[1, 2].map((i) => (
+              <div key={i} className="glass-card p-6 animate-pulse h-28" />
+            ))}
+          </div>
         ) : recentBookings.length > 0 ? (
-          <div className="space-y-4">{recentBookings.map(b => <BookingCard key={b.id} booking={b} />)}</div>
+          <div className="space-y-4">
+            {recentBookings.map((b) => (
+              <BookingCard key={b.id} booking={b} />
+            ))}
+          </div>
         ) : (
-          <Card className="text-center py-8"><p className="text-text-secondary">Belum ada jadwal.</p></Card>
+          <Card className="text-center py-10">
+            <p className="text-graphite">Belum ada jadwal.</p>
+          </Card>
         )}
       </div>
     </div>
